@@ -6,6 +6,17 @@
 //   refuses it. Schema.org availability becomes PreOrder.
 //   Flip a product to `available: true` when its stock actually arrives —
 //   this flag is the single source of truth, nothing else needs editing.
+//
+// Optional PDP fields (product.js renders each one only when it is set):
+//   specs   → short facts shown as one line under the name, next to where the
+//             price sits, e.g. ['בד 240 גרם', 'נתפר בפורטוגל'].
+//   madeIn  → country of manufacture; also answers the "איפה זה מיוצר?" FAQ.
+//   model   → { height: 182, weight: 74, size: 'L', image: 1 } — the model's
+//             stats, shown as a badge on images[image] (the worn photo).
+//             Leave unset until the real numbers are known.
+//   imageAlts → a description per entry of `images`, same order (e.g. for a
+//             close-up of the print: 'BLOOM — קלוז-אפ של ההדפס'). Close-ups and
+//             more angles are added by appending to `images` + `imageAlts`.
 const PRODUCTS = {
   'bloom': {
     id: 'bloom',
@@ -14,7 +25,10 @@ const PRODUCTS = {
     tag: 'Hero Drop',
     price: 169,
     description: 'הפריט שהשיק את הקו — חולצת oversized עם הדפס BLOOM בלעדי. גזרה drop shoulder נדיבה, בד 240 גרם, הדפסה ישירה לבד.',
+    specs: ['בד 240 גרם', 'נתפר בפורטוגל'],
+    madeIn: 'פורטוגל',
     images: ['assets/images/products/bloom.jpg', 'assets/images/products/bloom-look.jpg'],
+    imageAlts: ['BLOOM — הגב, צילום שטוח', 'BLOOM — על דוגמן'],
     ogImage: 'og-bloom.png',
     colors: [
       { name: 'שחור', hex: '#000', border: 'rgba(255,255,255,0.4)' },
@@ -42,7 +56,10 @@ const PRODUCTS = {
     tag: 'New Drop',
     price: 150,
     description: 'הדפס בלעדי בהשראת עץ הסאקורה. עיצוב נקי בחזית ועיצוב מלא בגב. בד רך עם הדפס דיגיטלי באיכות גבוהה.',
+    specs: ['בד 240 גרם', 'נתפר בפורטוגל'],
+    madeIn: 'פורטוגל',
     images: ['assets/images/products/sakur.jpg', 'assets/images/products/sakur-look.jpg'],
+    imageAlts: ['Sakur — הגב, צילום שטוח', 'Sakur — על דוגמן'],
     ogImage: 'og-sakur.png',
     colors: [
       { name: 'שחור', hex: '#000', border: 'rgba(255,255,255,0.4)' },

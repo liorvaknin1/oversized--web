@@ -970,6 +970,20 @@ html { scroll-behavior: smooth; }
       object-fit: cover;
       object-position: center top;
     }
+    /* Model stats over the worn photo */
+    .pdp-model-badge {
+      position: absolute;
+      bottom: 12px;
+      inset-inline-start: 12px;
+      padding: 6px 10px;
+      background: rgba(0,0,0,0.7);
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      pointer-events: none;
+    }
     .pdp-thumbnails {
       display: grid;
       grid-template-columns: repeat(auto-fill, 72px);
@@ -1028,6 +1042,15 @@ html { scroll-behavior: smooth; }
       font-weight: 700;
       color: var(--white);
     }
+    /* Fabric weight + origin, one line beside the price slot */
+    .pdp-specs {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.7);
+      margin-top: -14px; /* sit close under the name, like a subtitle */
+    }
+    .pdp-specs[hidden] { display: none; }
     .pdp-description {
       font-size: 0.95rem;
       font-weight: 300;
@@ -1226,6 +1249,22 @@ html { scroll-behavior: smooth; }
       line-height: 1.75;
       color: rgba(255,255,255,0.6);
       font-weight: 300;
+    }
+    .pdp-accordion-body > p + p,
+    .pdp-accordion-body > p + .pdp-size-table-wrap { margin-top: 12px; }
+    .pdp-fit-model[hidden] { display: none; }
+    .pdp-size-table-note {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 8px;
+    }
+    .pdp-size-table-wrap .size-guide-table { color: rgba(255,255,255,0.8); }
+    .pdp-faq-item + .pdp-faq-item { margin-top: 16px; }
+    .pdp-faq-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 4px;
     }
     .pdp-details-list li {
       list-style: disc;

@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=41" />
+  <link rel="stylesheet" href="styles.css?v=42" />
 
   <!-- Schema.org Product (populated by product.js) -->
   <script type="application/ld+json" id="productJsonLd">{"@context":"https://schema.org","@type":"Product","name":"BLOOM","description":"הפריט שהשיק את הקו — חולצת oversized עם הדפס BLOOM בלעדי. גזרה drop shoulder נדיבה, בד 240 גרם, הדפסה ישירה לבד.","image":"https://obsize.com/assets/images/products/bloom.jpg","brand":{"@type":"Brand","name":"OBSIZE"},"sku":"bloom","offers":{"@type":"Offer","url":"https://obsize.com/product-bloom.html","availability":"https://schema.org/PreOrder"}}</script>
@@ -91,6 +91,8 @@
         <p class="pdp-tag" id="pdpTag"></p>
         <h1 class="pdp-name" id="pdpName"></h1>
         <p class="pdp-price" id="pdpPrice"></p>
+        <!-- Fabric weight + where it's made, from products.js `specs` -->
+        <p class="pdp-specs" id="pdpSpecs" hidden></p>
         <p class="pdp-description" id="pdpDescription"></p>
 
         <div class="pdp-section">
@@ -138,9 +140,18 @@
         </details>
         <details class="pdp-accordion">
           <summary>מידות והתאמה</summary>
-          <p class="pdp-accordion-body">
-            הגזרה oversized — מומלץ להזמין במידה הרגילה שלך לגזרה מושלמת, או במידה אחת קטנה יותר לגזרה צמודה יותר.
-          </p>
+          <div class="pdp-accordion-body">
+            <p>
+              הגזרה oversized — מומלץ להזמין במידה הרגילה שלך לגזרה מושלמת, או במידה אחת קטנה יותר לגזרה צמודה יותר.
+            </p>
+            <p class="pdp-fit-model" id="pdpFitModel" hidden></p>
+            <!-- Filled by product.js from SIZE_CHART (same data as the size-guide modal) -->
+            <div class="pdp-size-table-wrap" id="pdpSizeTable"></div>
+          </div>
+        </details>
+        <details class="pdp-accordion">
+          <summary>שאלות נפוצות</summary>
+          <div class="pdp-accordion-body pdp-faq" id="pdpFaq"></div>
         </details>
         <details class="pdp-accordion">
           <summary>משלוח והחזרות</summary>
@@ -189,10 +200,10 @@
   <!-- ─── JS ─── -->
   <!-- hCaptcha renderer (Web3Forms) — renders the waitlist form's widget -->
   <script src="https://web3forms.com/client/script.js" async defer></script>
-  <script src="analytics.js?v=41"></script>
-  <script src="consent.js?v=41"></script>
-  <script src="products.js?v=41"></script>
-  <script src="product.js?v=41" defer></script>
-  <script src="script.js?v=41" defer></script>
+  <script src="analytics.js?v=42"></script>
+  <script src="consent.js?v=42"></script>
+  <script src="products.js?v=42"></script>
+  <script src="product.js?v=42" defer></script>
+  <script src="script.js?v=42" defer></script>
 </body>
 </html>
