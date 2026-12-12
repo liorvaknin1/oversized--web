@@ -67,6 +67,15 @@
   }
   document.getElementById('pdpDescription').textContent = product.description;
 
+  // Fabric weight + where it's made, as one line beside the price slot
+  // (the way the best heavyweight-tee pages put "280 GSM · Made in Portugal").
+  const specsEl = document.getElementById('pdpSpecs');
+  const specs = Array.isArray(product.specs) ? product.specs.filter(Boolean) : [];
+  if (specsEl && specs.length > 0) {
+    specsEl.textContent = specs.join(' · ');
+    specsEl.hidden = false;
+  }
+
   // ── SEO meta tags ──
   const BASE_URL = 'https://obsize.com';
   // Canonical is the static per-product page (crawlable, real OG tags baked in)
@@ -140,18 +149,21 @@
   const thumbsEl = document.getElementById('pdpThumbnails');
   const toWebp = (p) => p.replace(/\.(jpe?g|png)$/i, '.webp');
   const galleryImgs = (product.images || []).filter(Boolean);
-  function renderMainImage(src) {
+  const imageAlts = Array.isArray(product.imageAlts) ? product.imageAlts : [];
+  const altFor = (i) => imageAlts[i] || product.name;
+  function renderMainImage(index) {
+    const src = galleryImgs[index];
     mainImage.innerHTML = `
       <picture>
         <source srcset="${escapeHTML(toWebp(src))}" type="image/webp" />
-        <img src="${escapeHTML(src)}" alt="${escapeHTML(product.name)}" />
+        <img src="${escapeHTML(src)}" alt="${escapeHTML(altFor(index))}" />
       </picture>`;
   }
   if (galleryImgs.length > 0) {
-    renderMainImage(galleryImgs[0]);
+    renderMainImage(0);
     if (galleryImgs.length > 1) {
       thumbsEl.innerHTML = galleryImgs.map((src, i) => `
-        <button type="button" class="pdp-thumb${i === 0 ? ' active' : ''}" data-src="${escapeHTML(src)}" aria-label="תצוגה ${i + 1} של ${escapeHTML(product.name)}"${i === 0 ? ' aria-current="true"' : ''}>
+        <button type="button" class="pdp-thumb${i === 0 ? ' active' : ''}" data-index="${i}" aria-label="${escapeHTML(altFor(i))}"${i === 0 ? ' aria-current="true"' : ''}>
           <picture>
             <source srcset="${escapeHTML(toWebp(src))}" type="image/webp" />
             <img src="${escapeHTML(src)}" alt="" loading="lazy" />
@@ -161,7 +173,7 @@
       thumbsEl.addEventListener('click', (e) => {
         const btn = e.target.closest('.pdp-thumb');
         if (!btn) return;
-        renderMainImage(btn.dataset.src);
+        renderMainImage(parseInt(btn.dataset.index, 10));
         thumbsEl.querySelectorAll('.pdp-thumb').forEach(b => {
           const on = b === btn;
           b.classList.toggle('active', on);
@@ -392,14 +404,33 @@
   // Spec tolerance: ±1.0 on length/chest, ±0.5 on shoulder/sleeve.
   // The spec also defines bottom hem, sleeve opening, armhole depth and neck
   // width — omitted here as manufacturing points that would clutter the table.
+  // The same table is shown inline in the "מידות והתאמה" accordion, so the
+  // numbers are visible without opening the modal.
+  const SIZE_CHART = [
+    { size: 'S',   chest: 57.5, length: 68, shoulder: 56.5, sleeve: 27 },
+    { size: 'M',   chest: 60,   length: 70, shoulder: 58,   sleeve: 28 },
+    { size: 'L',   chest: 62.5, length: 72, shoulder: 59.5, sleeve: 29 },
+    { size: 'XL',  chest: 65,   length: 74, shoulder: 61,   sleeve: 30 },
+    { size: 'XXL', chest: 67.5, length: 76, shoulder: 62.5, sleeve: 31 },
+  ];
+  const sizeTableHTML = `
+    <table class="size-guide-table">
+      <thead>
+        <tr><th>מידה</th><th>חזה</th><th>אורך</th><th>כתפיים</th><th>שרוול</th></tr>
+      </thead>
+      <tbody>
+        ${SIZE_CHART.map(r => `<tr><td>${r.size}</td><td>${r.chest}</td><td>${r.length}</td><td>${r.shoulder}</td><td>${r.sleeve}</td></tr>`).join('')}
+      </tbody>
+    </table>`;
+
+  const inlineSizeTable = document.getElementById('pdpSizeTable');
+  if (inlineSizeTable) {
+    inlineSizeTable.innerHTML = `
+      <p class="pdp-size-table-note">בס"מ, נמדד כשהחולצה שטוחה. חזה = ממתפר צד למתפר צד.</p>
+      ${sizeTableHTML}`;
+  }
+
   (function() {
-    const SIZE_CHART = [
-      { size: 'S',   chest: 57.5, length: 68, shoulder: 56.5, sleeve: 27 },
-      { size: 'M',   chest: 60,   length: 70, shoulder: 58,   sleeve: 28 },
-      { size: 'L',   chest: 62.5, length: 72, shoulder: 59.5, sleeve: 29 },
-      { size: 'XL',  chest: 65,   length: 74, shoulder: 61,   sleeve: 30 },
-      { size: 'XXL', chest: 67.5, length: 76, shoulder: 62.5, sleeve: 31 },
-    ];
 
     let modal = null;
     let lastFocus = null;
@@ -415,14 +446,7 @@
             <button type="button" class="size-guide-close" aria-label="סגירה">×</button>
           </div>
           <p class="size-guide-note">כל המידות בס"מ, נמדדות כשהחולצה שטוחה. הגזרה oversized — לגזרה צמודה יותר, רדו מידה.</p>
-          <table class="size-guide-table">
-            <thead>
-              <tr><th>מידה</th><th>חזה</th><th>אורך</th><th>כתפיים</th><th>שרוול</th></tr>
-            </thead>
-            <tbody>
-              ${SIZE_CHART.map(r => `<tr><td>${r.size}</td><td>${r.chest}</td><td>${r.length}</td><td>${r.shoulder}</td><td>${r.sleeve}</td></tr>`).join('')}
-            </tbody>
-          </table>
+          ${sizeTableHTML}
           <p class="size-guide-tolerance">ייתכן הפרש של עד 1 ס"מ בין פריטים — זה נורמלי בייצור טקסטיל.</p>
         </div>`;
 
@@ -452,6 +476,35 @@
     }
 
     document.getElementById('pdpSizeGuide').addEventListener('click', openModal);
+  })();
+
+  // ── FAQ ──
+  // Every answer comes from the catalog (details, madeIn, availability), so it
+  // can't drift from the rest of the page or promise something unverified.
+  (function() {
+    const faqEl = document.getElementById('pdpFaq');
+    if (!faqEl) return;
+    const details = product.details || [];
+    const fabric = details.find(d => d.includes('גרם'));
+    const care = details.find(d => d.includes('כביסה'));
+    const faq = [
+      {
+        q: 'איזו מידה להזמין?',
+        a: 'הגזרה oversized עם כתפיים נשמטות (drop shoulder). במידה הרגילה שלכם תקבלו את המראה הרחב שהחולצה תוכננה לו; לגזרה צמודה יותר, רדו מידה אחת. הטבלה במידות והתאמה נותנת את כל המידות בס"מ.',
+      },
+      fabric && { q: 'מה הבד?', a: fabric + '.' },
+      product.madeIn && { q: 'איפה החולצה מיוצרת?', a: `החולצה נתפרת ב${product.madeIn}.` },
+      care && { q: 'איך מכבסים?', a: care + '.' },
+      !isAvailable && {
+        q: 'מתי הפריט יוצא?',
+        a: 'הפריט עוד לא במלאי. השאירו אימייל בטופס למעלה ונעדכן אתכם ברגע שהוא יוצא.',
+      },
+    ].filter(Boolean);
+    faqEl.innerHTML = faq.map(item => `
+      <div class="pdp-faq-item">
+        <h3 class="pdp-faq-q">${escapeHTML(item.q)}</h3>
+        <p class="pdp-faq-a">${escapeHTML(item.a)}</p>
+      </div>`).join('');
   })();
 
   // ── Related products ──
