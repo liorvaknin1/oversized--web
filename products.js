@@ -11,9 +11,6 @@
 //   specs   → short facts shown as one line under the name, next to where the
 //             price sits, e.g. ['בד 240 גרם', 'נתפר בפורטוגל'].
 //   madeIn  → country of manufacture; also answers the "איפה זה מיוצר?" FAQ.
-//   model   → { height: 182, weight: 74, size: 'L', image: 1 } — the model's
-//             stats, shown as a badge on images[image] (the worn photo).
-//             Leave unset until the real numbers are known.
 //   imageAlts → a description per entry of `images`, same order (e.g. for a
 //             close-up of the print: 'BLOOM — קלוז-אפ של ההדפס'). Close-ups and
 //             more angles are added by appending to `images` + `imageAlts`.

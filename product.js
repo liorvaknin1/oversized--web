@@ -76,19 +76,6 @@
     specsEl.hidden = false;
   }
 
-  // Model stats ("הדוגמן: 182 ס״מ · 74 ק״ג · לובש L"). Only shown when the
-  // catalog has the real numbers — never a placeholder.
-  const model = product.model && product.model.height && product.model.size ? product.model : null;
-  const modelText = model
-    ? ['הדוגמן: ' + model.height + ' ס"מ', model.weight ? model.weight + ' ק"ג' : '', 'לובש ' + model.size]
-      .filter(Boolean).join(' · ')
-    : '';
-  const fitModelEl = document.getElementById('pdpFitModel');
-  if (fitModelEl && model) {
-    fitModelEl.textContent = modelText + '.';
-    fitModelEl.hidden = false;
-  }
-
   // ── SEO meta tags ──
   const BASE_URL = 'https://obsize.com';
   // Canonical is the static per-product page (crawlable, real OG tags baked in)
@@ -164,21 +151,13 @@
   const galleryImgs = (product.images || []).filter(Boolean);
   const imageAlts = Array.isArray(product.imageAlts) ? product.imageAlts : [];
   const altFor = (i) => imageAlts[i] || product.name;
-  // Which photo carries the model badge: images[model.image], default the
-  // second one (the worn "look" shot — the first is the flat product photo).
-  const modelImageIndex = model
-    ? (Number.isInteger(model.image) ? model.image : Math.min(1, galleryImgs.length - 1))
-    : -1;
   function renderMainImage(index) {
     const src = galleryImgs[index];
-    const badge = index === modelImageIndex
-      ? `<p class="pdp-model-badge">${escapeHTML(modelText)}</p>`
-      : '';
     mainImage.innerHTML = `
       <picture>
         <source srcset="${escapeHTML(toWebp(src))}" type="image/webp" />
         <img src="${escapeHTML(src)}" alt="${escapeHTML(altFor(index))}" />
-      </picture>${badge}`;
+      </picture>`;
   }
   if (galleryImgs.length > 0) {
     renderMainImage(0);
@@ -511,8 +490,7 @@
     const faq = [
       {
         q: 'איזו מידה להזמין?',
-        a: 'הגזרה oversized עם כתפיים נשמטות (drop shoulder). במידה הרגילה שלכם תקבלו את המראה הרחב שהחולצה תוכננה לו; לגזרה צמודה יותר, רדו מידה אחת. הטבלה במידות והתאמה נותנת את כל המידות בס"מ.'
-          + (model ? ` ${modelText}.` : ''),
+        a: 'הגזרה oversized עם כתפיים נשמטות (drop shoulder). במידה הרגילה שלכם תקבלו את המראה הרחב שהחולצה תוכננה לו; לגזרה צמודה יותר, רדו מידה אחת. הטבלה במידות והתאמה נותנת את כל המידות בס"מ.',
       },
       fabric && { q: 'מה הבד?', a: fabric + '.' },
       product.madeIn && { q: 'איפה החולצה מיוצרת?', a: `החולצה נתפרת ב${product.madeIn}.` },
