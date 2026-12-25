@@ -2064,15 +2064,50 @@ html { scroll-behavior: smooth; }
     .hero-scroll svg { width: 16px; height: 16px; animation: scroll-bob 1.8s ease-in-out infinite; }
     @keyframes scroll-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
-    /* Full-bleed background photo — covers the entire hero, edge to edge. */
+    /* Hero film. The source is vertical (9:16), so on wide screens it fills the
+       RIGHT side and melts into black toward the text; on phones it is
+       full-bleed (see the 640px block). */
     #hero .hero-visual {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: min(54%, calc(94vw - 520px)); /* never slides under the 540px text block */
+      height: 100%;
+      z-index: 0;
+      margin: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 34%);
+    }
+    .hero-video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
-      margin: 0;
+      object-fit: cover;
+      opacity: 0;
     }
+    .hero-video.is-playing { opacity: 1; }
+    /* Pause/play — looping motion needs a stop control (WCAG 2.2.2). */
+    .hero-pause {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background var(--ease), border-color var(--ease);
+    }
+    .hero-pause[hidden] { display: none; }
+    .hero-pause:hover { background: rgba(0,0,0,0.8); border-color: var(--white); }
+    .hero-pause svg { width: 18px; height: 18px; }
+    .hero-pause .icon-play, .hero-pause.is-paused .icon-pause { display: none; }
+    .hero-pause.is-paused .icon-play { display: block; }
     .hero-img {
       position: relative;
       display: block;
@@ -2085,26 +2120,21 @@ html { scroll-behavior: smooth; }
       width: 100%;
       height: 100%;
       object-fit: cover;
-      /* Model sits right-of-centre; keep her framed on the right while the
-         dark wall stays on the left for the text. */
-      object-position: 54% center;
       display: block;
     }
-    /* Dark scrim over the LEFT side only, fading to clear on the right so the
-       Hebrew stays legible without darkening the model. */
+    /* Poster and video must share one crop, or the picture jumps on play.
+       28% keeps the face in frame in both the wide shots and the close-up. */
+    .hero-img img, .hero-video { object-position: center 28%; }
+    /* The footage is bright: shade the top for the nav, and tone it down
+       slightly overall so it sits with the dark page. */
     #hero .hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(
-        to right,
-        rgba(0,0,0,0.88) 0%,
-        rgba(0,0,0,0.74) 22%,
-        rgba(0,0,0,0.45) 42%,
-        rgba(0,0,0,0.12) 60%,
-        rgba(0,0,0,0) 74%
-      );
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.62) 90px, rgba(0,0,0,0) 260px),
+        linear-gradient(rgba(0,0,0,0.14), rgba(0,0,0,0.14));
     }
     .hero-side {
       position: absolute;
@@ -2359,6 +2389,7 @@ html { scroll-behavior: smooth; }
         padding: calc(var(--nav-h) + 28px) 6vw 72px;
       }
       #hero .hero-content { max-width: 440px; }
+      #hero .hero-visual { width: calc(94vw - 420px); }
       .hero-side { display: none; }
       footer .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
       .footer-brand, .footer-newsletter { grid-column: 1 / -1; }
@@ -2376,38 +2407,31 @@ html { scroll-behavior: smooth; }
       .lookbook-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
-      /* Phone: the landscape crops hard and a fixed cookie banner sits along
-         the bottom on first load. Anchor the text to the TOP (over the dark
-         wall + the model's head) so the CTAs stay well above the banner, and
-         keep the BLOOM print visible below the text. */
+      /* Phone: text on top, film below. The film starts under the headline and
+         rises out of black, so the model's face lands beneath the CTAs — and the
+         CTAs stay above the cookie banner on a first visit. */
       #hero {
         align-items: flex-start;
         justify-content: stretch;
         min-height: 100svh;
         padding: calc(var(--nav-h) + 30px) 7vw 40px;
       }
-      #hero .hero-img img { object-position: 70% center; }
-      /* Darken the TOP where the text now lives; let the print stay clearer
-         in the lower half. */
-      #hero .hero-scrim {
-        background:
-          linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.94) 0%,
-            rgba(0,0,0,0.85) 26%,
-            rgba(0,0,0,0.6) 46%,
-            rgba(0,0,0,0.25) 68%,
-            rgba(0,0,0,0) 90%
-          ),
-          linear-gradient(rgba(0,0,0,0.16), rgba(0,0,0,0.16));
+      #hero .hero-visual {
+        inset: 190px 0 0;
+        width: 100%;
+        height: auto;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 24%, #000 36%);
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 24%, #000 36%);
       }
+      #hero .hero-scrim { background: rgba(0,0,0,0.12); }
       #hero .hero-content { max-width: 100%; width: 100%; gap: 18px; }
-      #hero .hero-title { font-size: clamp(2.4rem, 10vw, 3rem); }
+      #hero .hero-title { font-size: clamp(2rem, 10vw, 3rem); }
       #hero .hero-scroll { display: none; }
     }
     @media (max-width: 480px) {
-      #hero .hero-btns { flex-direction: column; width: 100%; align-items: stretch; }
-      #hero .hero-btns .btn { width: 100%; }
+      /* One row: stacked buttons would cover the model's face. */
+      #hero .hero-btns { flex-flow: row nowrap; width: 100%; gap: 10px; }
+      #hero .hero-btns .btn { width: auto; flex: 1 1 auto; padding-inline: 14px; white-space: nowrap; }
       footer .footer-top { grid-template-columns: 1fr; }
       .lookbook-grid { grid-template-columns: 1fr; }
     }

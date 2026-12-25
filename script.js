@@ -526,3 +526,42 @@
         }
       });
     })();
+
+    // ── Hero film ──
+    // Started from JS (no autoplay attribute) so visitors who ask for reduced
+    // motion keep the still poster and never download the video.
+    (function() {
+      const video = document.getElementById('heroVideo');
+      if (!video) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      video.muted = true;
+      video.addEventListener('playing', () => video.classList.add('is-playing'));
+
+      const sync = () => {
+        if (reduce.matches) {
+          video.pause();
+          video.classList.remove('is-playing');
+        } else {
+          // Rejects when the browser blocks playback (e.g. iOS low power) — the poster stays.
+          video.play().catch(() => {});
+        }
+      };
+      reduce.addEventListener('change', sync);
+
+      const btn = document.getElementById('heroPause');
+      if (btn) {
+        const paint = () => {
+          btn.classList.toggle('is-paused', video.paused);
+          btn.setAttribute('aria-label', video.paused ? 'הפעלת הסרטון' : 'השהיית הסרטון');
+        };
+        video.addEventListener('play', paint);
+        video.addEventListener('pause', paint);
+        btn.addEventListener('click', () => {
+          if (video.paused) video.play().catch(() => {});
+          else video.pause();
+        });
+        paint();
+        btn.hidden = false;
+      }
+      sync();
+    })();

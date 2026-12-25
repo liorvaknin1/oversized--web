@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=42" />
+  <link rel="stylesheet" href="styles.css?v=43" />
 
   <!-- Schema.org Organization -->
   <script type="application/ld+json">
@@ -94,14 +94,19 @@
 
   <!-- ─── HERO ─── -->
   <section id="hero">
-    <!-- Full-bleed background photo (spans the entire hero, edge to edge).
-         To swap later, replace the files under assets/images/hero/
-         (keep both the .webp source and the .jpg fallback). -->
+    <!-- Hero film. The poster (frame 1 of the video) paints first and stays put
+         when the video can't or shouldn't play (reduced motion, no JS, iOS low
+         power). script.js starts playback. To swap: assets/video/hero*.mp4 +
+         assets/images/hero/hero-poster.* -->
     <div class="hero-visual">
       <picture class="hero-img">
-        <source srcset="assets/images/hero/hero-wide.webp" type="image/webp" />
-        <img src="assets/images/hero/hero-wide.jpg" alt="דוגמן לובש חולצת OBSIZE oversized שחורה עם הדפס פרחי BLOOM, צילום גב על רקע קיר כהה" loading="eager" fetchpriority="high" />
+        <source srcset="assets/images/hero/hero-poster.webp" type="image/webp" />
+        <img src="assets/images/hero/hero-poster.jpg" alt="דוגמן לובש חולצת OBSIZE oversized שחורה עומד ברחוב מול קיר אבן בהיר" loading="eager" fetchpriority="high" />
       </picture>
+      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+        <source src="assets/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 640px)" />
+        <source src="assets/video/hero.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -123,6 +128,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
       </a>
     </div>
+
+    <button type="button" class="hero-pause" id="heroPause" aria-label="השהיית הסרטון" hidden>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+    </button>
 
     <div class="hero-side" aria-hidden="true">OBSIZE — OVERSIZED — STREETWEAR — DROP 01</div>
   </section>
@@ -330,9 +340,9 @@
   <!-- ─── JS ─── -->
   <!-- hCaptcha renderer (Web3Forms) — renders the newsletter widget -->
   <script src="https://web3forms.com/client/script.js" async defer></script>
-  <script src="analytics.js?v=42"></script>
-  <script src="consent.js?v=42"></script>
-  <script src="products.js?v=42"></script>
-  <script src="script.js?v=42" defer></script>
+  <script src="analytics.js?v=43"></script>
+  <script src="consent.js?v=43"></script>
+  <script src="products.js?v=43"></script>
+  <script src="script.js?v=43" defer></script>
 </body>
 </html>
