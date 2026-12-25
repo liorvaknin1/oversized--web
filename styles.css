@@ -2029,7 +2029,7 @@ html { scroll-behavior: smooth; }
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
+      color: rgba(255,255,255,0.85);
     }
     #hero .hero-title {
       font-size: clamp(2.8rem, 6.5vw, 5.6rem);
@@ -2042,7 +2042,7 @@ html { scroll-behavior: smooth; }
     #hero .hero-sub {
       font-size: clamp(1rem, 1.5vw, 1.15rem);
       font-weight: 300;
-      color: rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.88);
       max-width: 380px;
       line-height: 1.7;
     }
@@ -2057,25 +2057,22 @@ html { scroll-behavior: smooth; }
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
+      color: rgba(255,255,255,0.85);
       transition: color var(--ease);
     }
     .hero-scroll:hover { color: var(--white); }
     .hero-scroll svg { width: 16px; height: 16px; animation: scroll-bob 1.8s ease-in-out infinite; }
     @keyframes scroll-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
-    /* Hero film. The source is vertical (9:16), so on wide screens it fills the
-       RIGHT side and melts into black toward the text; on phones it is
-       full-bleed (see the 640px block). */
+    /* Hero film — covers the entire hero, edge to edge. The landscape cut keeps
+       the model right of centre and plain wall behind the text on the left. */
     #hero .hero-visual {
       position: absolute;
-      inset: 0 0 0 auto;
-      width: min(54%, calc(94vw - 520px)); /* never slides under the 540px text block */
+      inset: 0;
+      width: 100%;
       height: 100%;
       z-index: 0;
       margin: 0;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 34%);
     }
     .hero-video {
       position: absolute;
@@ -2122,19 +2119,18 @@ html { scroll-behavior: smooth; }
       object-fit: cover;
       display: block;
     }
-    /* Poster and video must share one crop, or the picture jumps on play.
-       28% keeps the face in frame in both the wide shots and the close-up. */
-    .hero-img img, .hero-video { object-position: center 28%; }
-    /* The footage is bright: shade the top for the nav, and tone it down
-       slightly overall so it sits with the dark page. */
+    /* Poster and video must share one crop, or the picture jumps on play. */
+    .hero-img img, .hero-video { object-position: center 40%; }
+    /* The footage is bright (white cars pass behind the text): shade the left
+       for the Hebrew and the top for the nav, without blacking the film out. */
     #hero .hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(to bottom, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.62) 90px, rgba(0,0,0,0) 260px),
-        linear-gradient(rgba(0,0,0,0.14), rgba(0,0,0,0.14));
+        linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 90px, rgba(0,0,0,0) 240px),
+        linear-gradient(to right, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.2) 62%, rgba(0,0,0,0.08) 78%);
     }
     .hero-side {
       position: absolute;
@@ -2389,7 +2385,6 @@ html { scroll-behavior: smooth; }
         padding: calc(var(--nav-h) + 28px) 6vw 72px;
       }
       #hero .hero-content { max-width: 440px; }
-      #hero .hero-visual { width: calc(94vw - 420px); }
       .hero-side { display: none; }
       footer .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
       .footer-brand, .footer-newsletter { grid-column: 1 / -1; }
@@ -2406,8 +2401,8 @@ html { scroll-behavior: smooth; }
       .benefit:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.08); }
       .lookbook-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 640px) {
-      /* Phone: text on top, film below. The film starts under the headline and
+    @media (max-width: 640px), (max-width: 1024px) and (orientation: portrait) {
+      /* Phone / portrait tablet: text on top, film below. The film starts under the headline and
          rises out of black, so the model's face lands beneath the CTAs — and the
          CTAs stay above the cookie banner on a first visit. */
       #hero {
@@ -2416,6 +2411,7 @@ html { scroll-behavior: smooth; }
         min-height: 100svh;
         padding: calc(var(--nav-h) + 30px) 7vw 40px;
       }
+      .hero-img img, .hero-video { object-position: center 28%; }
       #hero .hero-visual {
         inset: 190px 0 0;
         width: 100%;
