@@ -1,3 +1,19 @@
+    // Scrolls are instant for visitors who ask for reduced motion.
+    const scrollMode = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    // The one primary action while the shop is pre-launch: bring the footer
+    // signup into view with the cursor already in the email field.
+    // Returns false on pages without the form.
+    function goToSignup() {
+      const signup = document.getElementById('newsletter');
+      if (!signup) return false;
+      const field = document.getElementById('newsletterEmail');
+      if (field) field.focus({ preventScroll: true });
+      signup.scrollIntoView({ behavior: scrollMode(), block: 'center' });
+      return true;
+    }
+
     // ── Render product grid from catalog ──
     (function() {
       const grid = document.getElementById('productsGrid');
@@ -60,7 +76,7 @@
               ${quickAddHTML}
             </div>
             <div class="product-info">
-              <h3 class="product-name">${escapeHTML(p.name)}</h3>
+              <h3 class="product-name"><a class="product-link" href="product-${encodeURIComponent(p.id)}.html">${escapeHTML(p.name)}</a></h3>
               ${showPrices ? `<p class="product-price">${formatPrice(p.price)}</p>` : ''}
               <div class="product-colors">${colorsHTML}</div>
             </div>
@@ -165,12 +181,16 @@
       anchor.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
         if (href === '#') return;
+        if (href === '#newsletter' && goToSignup()) {
+          e.preventDefault();
+          return;
+        }
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
           const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
           const top = target.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
+          window.scrollTo({ top, behavior: scrollMode() });
         }
       });
     });
@@ -422,15 +442,8 @@
       // the homepage anchor.
       if (checkoutBtn) {
         checkoutBtn.addEventListener('click', () => {
-          const signup = document.getElementById('newsletter');
-          if (signup) {
-            closeDrawer();
-            signup.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            const field = document.getElementById('newsletterEmail');
-            if (field) setTimeout(() => field.focus(), 400);
-          } else {
-            window.location.href = 'index.html#newsletter';
-          }
+          closeDrawer();
+          if (!goToSignup()) window.location.href = 'index.html#newsletter';
         });
       }
 
@@ -443,17 +456,6 @@
         close: closeDrawer,
       };
     })();
-
-    // ── Product card navigation (homepage) ──
-    document.querySelectorAll('.product-card[data-product-id]').forEach(card => {
-      card.addEventListener('click', (e) => {
-        // Don't navigate if user clicked an interactive element
-        if (e.target.closest('button, a, .color-dot, .add-to-cart-btn')) return;
-        const id = card.dataset.productId;
-        // Static per-product pages (generated) — real OG tags for link sharing
-        if (id) window.location.href = `product-${encodeURIComponent(id)}.html`;
-      });
-    });
 
     // ── Newsletter signup (footer) ──
     // Live again: the form now carries its own hCaptcha widget, so it can use the
