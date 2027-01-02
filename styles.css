@@ -9,6 +9,13 @@
       --gray-800:    #1a1a1a;
       --gray-900:    #0d0d0d;
 
+      /* The one accent: gold from the Lotus print. Signup buttons only
+         (.btn-signup, .newsletter-btn), always with black text. */
+      --accent:       #dbb47e;
+      --accent-hover: #e9c79c;
+      /* Quietest text allowed on black: 7.8:1. Anything under 0.5 white fails AA. */
+      --text-quiet:   rgba(255,255,255,0.62);
+
       --font-main:   'Heebo', sans-serif;
 
       --ease:        0.3s ease;
@@ -75,6 +82,19 @@ html { scroll-behavior: smooth; }
       background: var(--black);
       color: var(--white);
     }
+
+    /* Drop / waitlist signup: the only buttons that carry the accent */
+    .btn-signup {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-signup:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--black);
+    }
+    .btn-signup:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+    .btn-signup:disabled { opacity: 0.6; cursor: default; }
 
     .btn-outline {
       background: transparent;
@@ -182,6 +202,7 @@ html { scroll-behavior: smooth; }
        white button — force the primary button's own colours back. */
     .mobile-menu .btn-primary { color: var(--black); }
     .mobile-menu .btn-primary:hover { color: var(--black); }
+    .mobile-menu .btn-outline { color: var(--white); border-bottom: 2px solid rgba(255,255,255,0.6); }
 
     /* ─── TICKER ─── */
     #ticker {
@@ -239,7 +260,7 @@ html { scroll-behavior: smooth; }
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.3);
+      color: var(--text-quiet);
       margin-bottom: 12px;
     }
 
@@ -254,7 +275,7 @@ html { scroll-behavior: smooth; }
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.06em;
-      color: rgba(255,255,255,0.45);
+      color: var(--text-quiet);
       border-bottom: 1px solid rgba(255,255,255,0.2);
       padding-bottom: 2px;
       transition: color var(--ease), border-color var(--ease);
@@ -351,7 +372,7 @@ html { scroll-behavior: smooth; }
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.3);
+      color: var(--text-quiet);
       margin-bottom: 8px;
     }
     .product-name {
@@ -929,7 +950,7 @@ html { scroll-behavior: smooth; }
       align-items: center;
       gap: 8px;
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.4);
+      color: var(--text-quiet);
       margin-bottom: 32px;
       letter-spacing: 0.04em;
       flex-wrap: wrap;
@@ -1010,7 +1031,7 @@ html { scroll-behavior: smooth; }
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
+      color: var(--text-quiet);
     }
     .pdp-tag:empty { display: none; }
     /* Pre-launch: brighter than the muted category tag, so the page's first
@@ -1196,7 +1217,7 @@ html { scroll-behavior: smooth; }
     }
     .pdp-shipping-note {
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.4);
+      color: var(--text-quiet);
       text-align: center;
       letter-spacing: 0.04em;
     }
@@ -1239,7 +1260,7 @@ html { scroll-behavior: smooth; }
     .pdp-accordion-body > p + .pdp-size-table-wrap { margin-top: 12px; }
     .pdp-size-table-note {
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.45);
+      color: var(--text-quiet);
       margin-bottom: 8px;
     }
     .pdp-size-table-wrap .size-guide-table { color: rgba(255,255,255,0.8); }
@@ -1345,7 +1366,7 @@ html { scroll-behavior: smooth; }
       font-size: 0.92rem;
       transition: border-color var(--ease);
     }
-    .pdp-notify input[type="email"]::placeholder { color: rgba(255,255,255,0.3); }
+    .pdp-notify input[type="email"]::placeholder { color: var(--text-quiet); opacity: 1; }
     .pdp-notify input[type="email"]:focus {
       outline: none;
       border-color: rgba(255,255,255,0.5);
@@ -1425,7 +1446,7 @@ html { scroll-behavior: smooth; }
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: rgba(255,255,255,0.45);
+      color: var(--text-quiet);
       padding: 8px 6px;
       border-bottom: 1px solid rgba(255,255,255,0.12);
     }
@@ -1439,7 +1460,7 @@ html { scroll-behavior: smooth; }
       margin-top: 14px;
       font-size: 0.75rem;
       line-height: 1.6;
-      color: rgba(255,255,255,0.45);
+      color: var(--text-quiet);
     }
     /* Five columns of decimals need to stay readable on a 375px phone */
     @media (max-width: 420px) {
@@ -1548,7 +1569,7 @@ html { scroll-behavior: smooth; }
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
+      color: var(--text-quiet);
       margin-bottom: 14px;
     }
     .legal-title {
@@ -1560,7 +1581,7 @@ html { scroll-behavior: smooth; }
     .legal-updated {
       margin-top: 14px;
       font-size: 0.82rem;
-      color: rgba(255,255,255,0.4);
+      color: var(--text-quiet);
     }
     .legal-intro {
       font-size: 1rem;
@@ -1713,14 +1734,14 @@ html { scroll-behavior: smooth; }
       max-width: 92vw;
       background: var(--gray-900);
       border-right: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 8px 0 40px rgba(0,0,0,0.6);
       transform: translateX(-100%);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
       z-index: 301;
       display: flex;
       flex-direction: column;
     }
-    .cart-drawer.open { transform: translateX(0); }
+    /* Shadow only while open: closed, it spilled onto the page's left edge */
+    .cart-drawer.open { transform: translateX(0); box-shadow: 8px 0 40px rgba(0,0,0,0.6); }
 
     .cart-drawer-header {
       padding: 24px 28px;
@@ -1819,7 +1840,7 @@ html { scroll-behavior: smooth; }
     }
     .cart-item-meta {
       font-size: 0.75rem;
-      color: rgba(255,255,255,0.4);
+      color: var(--text-quiet);
       margin-bottom: 12px;
       letter-spacing: 0.04em;
     }
@@ -1868,7 +1889,7 @@ html { scroll-behavior: smooth; }
     }
     .cart-item-remove {
       font-size: 0.72rem;
-      color: rgba(255,255,255,0.35);
+      color: var(--text-quiet);
       transition: color var(--ease);
       letter-spacing: 0.04em;
     }
@@ -1898,7 +1919,7 @@ html { scroll-behavior: smooth; }
     }
     .cart-shipping-note {
       font-size: 0.72rem;
-      color: rgba(255,255,255,0.3);
+      color: var(--text-quiet);
       margin-bottom: 16px;
     }
     .cart-checkout {
@@ -2350,21 +2371,23 @@ html { scroll-behavior: smooth; }
       font-family: var(--font-main);
       font-size: 0.88rem;
     }
-    .newsletter-form input::placeholder { color: rgba(255,255,255,0.35); }
+    .newsletter-form input::placeholder { color: var(--text-quiet); opacity: 1; }
     .newsletter-form input:focus { outline: none; }
     .newsletter-form:focus-within { border-color: rgba(255,255,255,0.5); }
     .newsletter-btn {
       width: 46px; height: 46px;
       flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      background: var(--white);
+      background: var(--accent);
       color: var(--black);
       border: none;
       cursor: pointer;
       transition: background var(--ease);
     }
     .newsletter-btn svg { width: 18px; height: 18px; }
-    .newsletter-btn:hover { background: var(--gray-200); }
+    .newsletter-btn:hover { background: var(--accent-hover); }
+    /* Inset ring: the row around it clips anything outside the button */
+    .newsletter-btn:focus-visible { outline: 2px solid var(--black); outline-offset: -5px; }
     .newsletter-btn:disabled { opacity: 0.6; cursor: default; }
     /* hCaptcha under the newsletter row. The widget is a fixed 303px, so cap it
        to the footer column width rather than letting it force a scrollbar. */
